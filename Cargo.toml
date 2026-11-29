@@ -1,10 +1,18 @@
 [package]
 name = "Mathramming"
-version = "0.1.0"
+version = "0.0.0"
 edition = "2024"
 
-[[bin]]
-name = "mathramming"
-path = "src/mathramming/rust/main.rs"
+[lib]
+name = "mathramming_core"
+path = "rust/mathramming_core/src/lib.rs"
+crate-type = ["cdylib"]
+
+[profile.dev]
+debug = "line-tables-only"
 
 [dependencies]
+codebook-tree-sitter-latex = "0.6.1"
+inkwell = { version = "0.11.0", features = ["llvm23-1-prefer-dynamic"] }
+pyo3 = "0.30.1"
+tree-sitter = "0.27.2"

@@ -1,22 +1,33 @@
 [project]
 name = "mathramming"
-version = "0.1.0"
+version = "0.0.0"
 description = "Add your description here"
 readme = "README.md"
 authors = [
     { name = "BrightGoing", email = "358626708+brightgoing@users.noreply.github.com" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "rich>=15.0.0",
+    "tomli-w>=1.2.0",
+    "typer>=0.29.2",
+]
 
 [project.scripts]
-mathramming = "src/mathramming:main"
+mathram= "mathramming.cli:app"
 
 [build-system]
 requires = ["uv_build>=0.13.9,<0.14.0"]
 build-backend = "uv_build"
 
+[tool.maturin]
+bindings = "pyo3"
+python-source = "src"
+module-name = "mathramming.mathramming_core"
+
 [dependency-groups]
 dev = [
+    "maturin>=1.16.0",
+    "mypy>=2.4.1",
     "ruff>=0.17.5",
 ]

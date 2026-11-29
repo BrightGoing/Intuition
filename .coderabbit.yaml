@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: "ja-JP"
+
+tone_instructions: "丁寧語で、指摘は根拠→影響→代替案の順に簡潔に。推測は推測と明記してください。"
+
+reviews:
+  profile: "chill"
+
+  high_level_summary: true
+
+  poem: true
+
+  enable_prompt_for_ai_agents: true
+
+  path_filters:
+    - "!LICENSE"
+    - "!uv.lock"
+    - "!Cargo.lock"
+
+  path_instructions:
+    - path: "src/mathramming/**/*.py"
+      instructions: ""
+    - path: "rust/**/*.rs"
+      instructions: ""
+
+  auto_review:
+    enabled: true
+    drafts: false
+
+    labels:
+      - "!wip"
+      - "!do-not-review"
+
+    ignore_title_keywords:
+      - "WIP"
+      - "DO NOT MERGE"
+      - "DRAFT"
+
+chat:
+  auto_reply: true
