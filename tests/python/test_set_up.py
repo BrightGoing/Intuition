@@ -1,0 +1,61 @@
+import json
+from pathlib import Path
+
+import pytest
+
+from intuition.cli import PROJECT_ROOT
+from intuition.commands.setup import setup
+from intuition.utils.file_management import create_files_from_dict
+
+
+@pytest.fixture
+def workspace(tmp_path: Path) -> Path:
+    settings = tmp_path / "settings.json"
+
+    s = (PROJECT_ROOT / "settings.json").read_text(encoding="utf-8")
+    data = json.loads(s)
+
+    settings.write_text(json.dumps(data), encoding="utf-8")
+
+    return tmp_path
+
+
+def test_setup(workspace: Path):
+    space = workspace / "space"
+
+    # ファイルを正しく作れているのかのテスト
+    for i in range(10):
+        path = setup(project_root=workspace)
+
+        assert path.is_file()
+        assert path.name == f"{i}.json"
+
+    gitignore = space / ".gitignore"
+
+    assert gitignore.is_file()
+    assert gitignore.read_text(encoding="utf-8") == (
+        "# Automatically created by Intuition.\n*"
+    )
+
+    # 正しく一番古いファイルが消えているのかのテスト
+    path = setup(project_root=workspace)
+
+    file_count = sum(p.is_file() for p in (space / "communications").iterdir())
+
+    assert path.is_file()
+    assert path.name == "10.json"
+    assert file_count == 10
+
+    # clean=Trueとしたときのテスト
+    dummy_files = [
+        space / "tmp/tmp.txt",
+        space / "communications/tmp.txt",
+    ]
+
+    _ = create_files_from_dict(dummy_files)
+
+    path = setup(True, project_root=workspace)
+
+    assert path.is_file()
+    for f in dummy_files:
+        assert not f.is_file()

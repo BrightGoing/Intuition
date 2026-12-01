@@ -1,11 +1,11 @@
 [package]
-name = "Mathramming"
+name = "Intuition"
 version = "0.0.0"
 edition = "2024"
 
 [lib]
-name = "mathramming_core"
-path = "rust/mathramming_core/src/lib.rs"
+name = "intuition_core"
+path = "rust/intuition_core/src/lib.rs"
 crate-type = ["cdylib"]
 
 [profile.dev]

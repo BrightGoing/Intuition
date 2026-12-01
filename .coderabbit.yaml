@@ -18,10 +18,14 @@ reviews:
     - "!Cargo.lock"
 
   path_instructions:
-    - path: "src/mathramming/**/*.py"
+    - path: "src/intuition/**/*.py"
       instructions: ""
     - path: "rust/**/*.rs"
       instructions: ""
+    
+    - path: "**/*"
+      instructions: |
+        変数名,関数名,クラス名,コメント,README内の英単語にスペルミスがないか確認し、誤りがあれば指摘してください。
 
   auto_review:
     enabled: true
