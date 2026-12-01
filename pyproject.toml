@@ -17,8 +17,8 @@ dependencies = [
 itex = "intuition.cli:app"
 
 [build-system]
-requires = ["uv_build>=0.13.9,<0.14.0"]
-build-backend = "uv_build"
+requires = ["maturin>=1.16.0,<2.0"]
+build-backend = "maturin"
 
 [tool.maturin]
 bindings = "pyo3"
@@ -28,8 +28,23 @@ module-name = "intuition.intuition_core"
 [tool.pytest.ini_options]
 testpaths = ["tests/python"]
 
+[tool.commitizen]
+name = "cz_conventional_commits"
+tag_format = "$version"
+version_scheme = "pep440"
+version_provider = "uv"
+update_changelog_on_bump = true
+major_version_zero = true
+version_files = [
+    "Cargo.toml:^version"
+]
+post_bump_hooks = [
+    "cargo check"
+]
+
 [dependency-groups]
 dev = [
+    "commitizen>=4.20.1",
     "maturin>=1.16.0",
     "mypy>=2.4.1",
     "pytest>=9.2.0",
