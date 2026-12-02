@@ -1,2 +1,2 @@
-# Mathramming
-The Programming Language for Mathematicians
+# Intuition
+An Intuitive Programming Language for Mathematicians.
