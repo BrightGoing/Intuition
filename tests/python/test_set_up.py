@@ -3,9 +3,9 @@ from pathlib import Path
 
 import pytest
 
-from intuition.cli import PROJECT_ROOT
-from intuition.commands.setup import setup
-from intuition.utils.file_management import create_files_from_dict
+from intuition_cli.cli import PROJECT_ROOT
+from intuition_cli.commands.setup import setup
+from intuition_cli.utils.file_management import create_files_from_dict
 
 
 @pytest.fixture
@@ -27,11 +27,13 @@ def test_setup(workspace: Path):
     for i in range(10):
         path = setup(project_root=workspace)
 
+        assert path.exists()
         assert path.is_file()
         assert path.name == f"{i}.json"
 
     gitignore = space / ".gitignore"
 
+    assert gitignore.exists()
     assert gitignore.is_file()
     assert gitignore.read_text(encoding="utf-8") == (
         "# Automatically created by Intuition.\n*"
@@ -42,6 +44,7 @@ def test_setup(workspace: Path):
 
     file_count = sum(p.is_file() for p in (space / "communications").iterdir())
 
+    assert path.exists()
     assert path.is_file()
     assert path.name == "10.json"
     assert file_count == 10
@@ -52,10 +55,11 @@ def test_setup(workspace: Path):
         space / "communications/tmp.txt",
     ]
 
-    _ = create_files_from_dict(dummy_files)
+    create_files_from_dict(dummy_files)
 
     path = setup(True, project_root=workspace)
 
+    assert path.exists()
     assert path.is_file()
     for f in dummy_files:
-        assert not f.is_file()
+        assert not f.exists()

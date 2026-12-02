@@ -1,8 +1,8 @@
 import json
 from pathlib import Path
 
-from intuition.settings import PROJECT_ROOT
-from intuition.utils import clean_directory, create_directory
+from intuition_cli.settings import PROJECT_ROOT
+from intuition_cli.utils import clean_directory, create_directory
 
 
 def setup(clean: bool = False, *, project_root: Path = PROJECT_ROOT) -> Path:

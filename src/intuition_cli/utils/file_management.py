@@ -2,19 +2,21 @@ from pathlib import Path
 from shutil import rmtree
 
 
-def clean_directory(dir_name: str | Path) -> None:
-    dir = Path(dir_name)
+def clean_directory(dir: str | Path) -> None:
+    try:
+        rmtree(dir)
 
-    if not dir.is_dir():
-        print(f"'{dir_name}' is not a directory.")
-        return
+    except FileNotFoundError:
+        raise FileNotFoundError(f"{dir} is not exist.")
 
-    if not dir.exists():
-        print(f"Directory '{dir_name}' does not exist.")
-        return
+    except PermissionError:
+        raise PermissionError("No permission to delete a folder.")
 
-    rmtree(dir)
+    except NotADirectoryError:
+        raise NotADirectoryError(f"{dir} is not a directory.")
 
+    except OSError as e:
+        raise OSError(f"Error: {e}")
 
 def create_directory(dir_name: str | Path) -> Path:
     dir = Path(dir_name)
