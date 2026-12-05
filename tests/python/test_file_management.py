@@ -1,64 +1,62 @@
 from pathlib import Path
-from unittest.mock import MagicMock
 
 import pytest
-from faker import Faker
 
-from intuition_cli.utils.file_management import *
+from intuition.cli.utils.file_management import *
 
 
-def create_dummy(path: Path, faker: Faker) -> Path:
-    target_dir = path / faker.unique.word()
+def _test_create_directory_core(target_path: Path, allow_relative: bool = False, * ,message: str = "") -> None:
+    try:
+        result = create_directory(target_path, allow_relative=allow_relative)
         
-    for _ in range(6):
-        dir_name = faker.unique.word()
-        file_name = faker.unique.word() + ".txt"
-        sub_dir = target_dir / dir_name
-        sub_dir.mkdir(parents=True)
-        (sub_dir / file_name).write_text("dummy")
-    
-    return target_dir
-    
-def test_clean_directory(tmp_path: Path, faker: Faker, monkeypatch: pytest.MonkeyPatch) -> None:
-    #Path型を渡したときのテスト
-    target_dir = create_dummy(tmp_path, faker)
-    
-    clean_directory(target_dir)
-    
-    assert not target_dir.exists()
+        assert result.exists()
+        assert result.is_dir()
+        assert result == target_path
+    except ValueError as e:
+        assert str(e) == message
 
-    #文字列をパスとして渡したときのテスト
-    target_dir = create_dummy(tmp_path, faker)
-    
-    clean_directory(str(target_dir))
-    
-    assert not target_dir.exists()
-    
-    #存在しないフォルダのパスを渡したときのテスト
-    not_exist_dir = tmp_path / "NOT_EXIST"
-    
-    with pytest.raises(FileNotFoundError):
-        clean_directory(not_exist_dir)
-    
-    assert not not_exist_dir.exists()
+def _test_create_file_core(target_path: Path, allow_relative: bool = False, * ,message: str = "") -> None:
+    try:
+        result = create_file(target_path, allow_relative=allow_relative)
+        
+        assert result.exists()
+        assert result.is_file()
+        assert result == target_path
+    except ValueError as e:
+        assert str(e) == message
 
-    #フォルダの削除権限をなくしたときのテスト
-    target_dir = create_dummy(tmp_path, faker)
+def test_create_directory_absolute(tmp_path: Path) -> None:
+    # 絶対パスでのテスト
+    target_path = tmp_path / "test_dir"
+    _test_create_directory_core(target_path)
+
+def test_create_directory_relative(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    # 相対パスでのテスト
+    monkeypatch.chdir(tmp_path)
+    target_path = Path("test_dir")
+    _test_create_directory_core(target_path, allow_relative=True)
+
+def test_create_directory_existing_file(tmp_path: Path) -> None:
+    # 既存のファイルがある場合のテスト
+    existing_file = tmp_path / "existing_file.txt"
+    existing_file.touch()
+
+    _test_create_directory_core(existing_file, message=f"Path {existing_file} is not a directory.")
+        
+def test_create_file_absolute(tmp_path: Path) -> None:
+    # 絶対パスでのテスト
+    target_path = tmp_path / "test_file.txt"
+    _test_create_file_core(target_path)
+
+def test_create_file_relative(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    # 相対パスでのテスト
+    monkeypatch.chdir(tmp_path)
+    target_path = Path("test_file.txt")
+    _test_create_file_core(target_path, allow_relative=True)
     
-    with monkeypatch.context() as m:
-        m.setattr(
-            "intuition_cli.utils.file_management.rmtree",
-            MagicMock(side_effect=PermissionError("Access denied")),
-        )
-        with pytest.raises(PermissionError):
-            clean_directory(target_dir)
-    
-    #ファイルを渡したときのテスト
-    file = tmp_path / "file.txt"
-    file.write_text("")
-    
-    with pytest.raises(NotADirectoryError):
-        clean_directory(file)
-    
-    assert file.exists()
-    
+def test_create_file_existing_directory(tmp_path: Path) -> None:
+    # 既存のディレクトリがある場合のテスト
+    existing_dir = tmp_path / "existing_dir"
+    existing_dir.mkdir()
+
+    _test_create_file_core(existing_dir, message=f"Path {existing_dir} is not a file.")

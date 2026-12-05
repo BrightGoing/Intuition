@@ -2,7 +2,7 @@ import tomllib
 from importlib.metadata import version
 from pathlib import Path
 
-from intuition_cli.commands.init import init
+from intuition.cli.commands.init import init
 
 
 def test_int(tmp_path: Path, capsys) -> None:

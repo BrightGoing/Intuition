@@ -8,14 +8,13 @@ authors = [
 ]
 requires-python = ">=3.14"
 dependencies = [
-    "faker>=40.63.0",
     "rich>=15.0.0",
     "tomli-w>=1.2.0",
     "typer>=0.29.2",
 ]
 
 [project.scripts]
-itex = "intuition_cli.cli:app"
+itex = "cli.cli:app"
 
 [build-system]
 requires = ["maturin>=1.16.0,<2.0"]
@@ -24,15 +23,16 @@ build-backend = "maturin"
 [tool.maturin]
 bindings = "pyo3"
 python-source = "src"
-module-name = "intuition_core.intuition_core"
+module-name = "intuition.core.core"
 python-packages = [
-    "intuition_core",
-    "intuition_cli",
-    "intuition_lib",
+    "intuition.core",
+    "intuition.cli",
+    "intuition.lib",
 ]
 
 [tool.pytest.ini_options]
 testpaths = ["tests/python"]
+addopts = "--cov=src --cov-report=term-missing"
 
 [tool.commitizen]
 name = "cz_conventional_commits"
@@ -48,11 +48,20 @@ post_bump_hooks = [
     "cargo check"
 ]
 
+[tool.coverage.run]
+source = ["src"]
+branch = true
+
+[tool.coverage.report]
+skip_empty = true
+
 [dependency-groups]
 dev = [
     "commitizen>=4.20.1",
+    "hypothesis>=6.170.27",
     "maturin>=1.16.0",
     "mypy>=2.4.1",
     "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
     "ruff>=0.17.5",
 ]

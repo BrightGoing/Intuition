@@ -2,21 +2,27 @@ import json
 from pathlib import Path
 
 import pytest
+from rich.console import Console
 
-from intuition_cli.cli import PROJECT_ROOT
-from intuition_cli.commands.setup import setup
-from intuition_cli.utils.file_management import create_files_from_dict
+from intuition.cli.cli import PROJECT_ROOT
+from intuition.cli.commands.setup import setup
+from intuition.cli.utils.file_management import create_files_from_dict
 
 
 @pytest.fixture
 def workspace(tmp_path: Path) -> Path:
     settings = tmp_path / "settings.json"
+    
+    try:
+        s = (PROJECT_ROOT / "settings.json").read_text(encoding="utf-8")
+        data = json.loads(s)
 
-    s = (PROJECT_ROOT / "settings.json").read_text(encoding="utf-8")
-    data = json.loads(s)
-
-    settings.write_text(json.dumps(data), encoding="utf-8")
-
+        settings.write_text(json.dumps(data), encoding="utf-8")
+    except Exception as e:
+        err_console = Console(stderr=True)
+        err_console.print(f"[red]Error reading settings.json: {e}[/red]")
+        raise
+    
     return tmp_path
 
 
@@ -55,7 +61,7 @@ def test_setup(workspace: Path):
         space / "communications/tmp.txt",
     ]
 
-    create_files_from_dict(dummy_files)
+    create_files_from_dict(dummy_files, allow_relative=True)
 
     path = setup(True, project_root=workspace)
 

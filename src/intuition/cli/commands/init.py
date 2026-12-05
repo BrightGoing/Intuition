@@ -4,7 +4,7 @@ from pathlib import Path
 import tomli_w
 import typer
 
-from intuition_cli.utils import create_file
+from intuition.cli.utils import create_file
 
 
 def init(path: Path):

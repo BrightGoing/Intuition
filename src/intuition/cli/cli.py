@@ -48,7 +48,7 @@ def init():
 
 @app.command()
 def new(name: str):
-    path = create_directory(name)
+    path = create_directory(name, allow_relative=True)
     cinit(path)
 
 
