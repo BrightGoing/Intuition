@@ -49,6 +49,7 @@ def init():
 @app.command()
 def new(name: str):
     path = create_directory(name, allow_relative=True)
+    print(path.is_absolute())
     cinit(path)
 
 

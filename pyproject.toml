@@ -14,7 +14,7 @@ dependencies = [
 ]
 
 [project.scripts]
-itex = "cli.cli:app"
+itex = "intuition.cli.cli:app"
 
 [build-system]
 requires = ["maturin>=1.16.0,<2.0"]

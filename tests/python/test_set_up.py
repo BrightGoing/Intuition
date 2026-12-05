@@ -12,7 +12,7 @@ from intuition.cli.utils.file_management import create_files_from_dict
 @pytest.fixture
 def workspace(tmp_path: Path) -> Path:
     settings = tmp_path / "settings.json"
-    
+
     try:
         s = (PROJECT_ROOT / "settings.json").read_text(encoding="utf-8")
         data = json.loads(s)
@@ -22,7 +22,7 @@ def workspace(tmp_path: Path) -> Path:
         err_console = Console(stderr=True)
         err_console.print(f"[red]Error reading settings.json: {e}[/red]")
         raise
-    
+
     return tmp_path
 
 

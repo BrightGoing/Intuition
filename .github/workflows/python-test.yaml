@@ -25,7 +25,17 @@ jobs:
         uses: astral-sh/setup-uv@v10.4.0
         with:
           enable-cache: true
-          
+
+      - uses: ./.github/actions/setup-llvm
+
+      - name: Cache Rust build artifacts
+        uses: actions/cache@v4
+        with:
+          path: target/release
+          key: cargo-release-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Cargo.toml', 'Cargo.lock', '.python-version', '.github/actions/setup-llvm/action.yml') }}-${{ hashFiles('rust/**/*.rs') }}
+          restore-keys: |
+            cargo-release-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Cargo.toml', 'Cargo.lock', '.python-version', '.github/actions/setup-llvm/action.yml') }}-
+
       - name: Install the project
         run: uv sync --locked --all-extras --dev
 
