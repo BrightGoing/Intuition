@@ -1,2 +1,3 @@
 # Intuition
-The Programming Language for Mathematicians
+
+An Intuitive Programming Language for Mathematicians.

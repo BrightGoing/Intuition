@@ -1,7 +1,7 @@
 [project]
 name = "Intuition"
 version = "0.0.0"
-description = "Add your description here"
+description = "An Intuitive Programming Language for Mathematicians."
 readme = "README.md"
 authors = [
     { name = "BrightGoing", email = "358626708+brightgoing@users.noreply.github.com" }
@@ -22,13 +22,10 @@ build-backend = "maturin"
 
 [tool.maturin]
 bindings = "pyo3"
+manifest-path = "rust/intuition_core/Cargo.toml"
 python-source = "src"
 module-name = "intuition.core.core"
-python-packages = [
-    "intuition.core",
-    "intuition.cli",
-    "intuition.lib",
-]
+python-packages = ["intuition"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests/python"]

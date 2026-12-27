@@ -1,6 +1,45 @@
 {
-    "mypy-type-checker.importStrategy": "fromEnvironment",
-    "mypy-type-checker.args": [
-        "--config-file=pyproject.toml"
-    ]
+  // --- Python (Mypy & Pylance) ---
+  "mypy-type-checker.importStrategy": "fromEnvironment",
+  "mypy-type-checker.args": [
+    "--config-file=pyproject.toml"
+  ],
+  "python.analysis.diagnosticMode": "openFilesOnly",
+  "python.analysis.indexing": false,
+  // --- LaTeX ---
+  "latex-workshop.latex.outDir": "./output",
+  "files.associations": {
+    "*.itex": "latex",
+    ".itex*": "latex"
+  },
+  "latex-workshop.latex.extraExts": [
+    ".itex"
+  ],
+  // --- Rust (rust-analyzer) ---
+  "rust-analyzer.check.command": "check",
+  "rust-analyzer.procMacro.enable": true,
+  "rust-analyzer.workspace.symbol.search.scope": "workspace",
+  // --- エディタ共通・保存＆フォーマット ---
+  "editor.formatOnSave": true,
+  "files.autoSave": "afterDelay",
+  // --- パフォーマンス・軽量化 ---
+  "editor.codeLens": false,
+  "search.searchOnType": false,
+  "files.watcherExclude": {
+    "**/.git/objects/**": true,
+    "**/.git/subtree-cache/**": true,
+    "**/target/**": true,
+    "**/.venv/**": true,
+    "**/venv/**": true,
+    "**/__pycache__/**": true,
+    "**/.pytest_cache/**": true,
+    "**/.mypy_cache/**": true,
+    "**/.ruff_cache/**": true
+  },
+  "search.exclude": {
+    "**/target": true,
+    "**/.venv": true,
+    "**/venv": true,
+    "**/__pycache__": true
+  }
 }

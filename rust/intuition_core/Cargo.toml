@@ -1,0 +1,16 @@
+[package]
+name = "intuition_core"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[lints]
+workspace = true
+
+[dependencies]
+pyo3 = "0.30.1"
+codebook-tree-sitter-latex = "0.6.1"
+tree-sitter = "0.27.3"
+mathlex = "0.4.2"

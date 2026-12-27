@@ -1,0 +1,17 @@
+[package]
+name = "intuition_macro"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+proc-macro = true
+
+[lints]
+workspace = true
+
+[dependencies]
+syn = "3.0.10"
+quote = "1.0.47"
+proc-macro2 = "1.0.109"
+malachite = "0.15.0"
+auto_ops = "0.3.0"
