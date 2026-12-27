@@ -1,10 +1,12 @@
 import tomllib
 from importlib.metadata import version
 from pathlib import Path
-
-from pytest import MonkeyPatch
+from typing import TYPE_CHECKING
 
 from intuition.cli.commands.init import init
+
+if TYPE_CHECKING:
+    import pytest
 
 
 def check_assupose_toml_exists(project_dir: Path) -> None:
@@ -17,7 +19,7 @@ def check_assupose_toml_exists(project_dir: Path) -> None:
         "project": {
             "start": core_file.relative_to(project_dir).as_posix(),
             "version": intuition_version,
-        }
+        },
     }
 
 
@@ -32,7 +34,7 @@ def test_init(tmp_path: Path) -> None:
 
 
 # 相対パスでinit関数を呼び出すテスト
-def test_init_relative_path(tmp_path: Path, monkeypatch: MonkeyPatch) -> None:
+def test_init_relative_path(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.chdir(tmp_path)
 
     project_dir = Path("test")

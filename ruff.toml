@@ -1,0 +1,33 @@
+line-length = 88
+indent-width = 4
+extend-exclude = ["*.md"]
+
+[lint]
+select = ["ALL"]
+ignore = [
+    "D203",   # クラス直前の空行ルールを無効化
+    "D213",   # マルチライン docstring の開始位置ルールを無効化
+    "ERA001", # コメントアウトされたコードの検出を無効化
+    "CPY001", # ファイル先頭の著作権ヘッダー要求を無効化
+    "D100",   # モジュールの docstring 必須ルールを無効化
+    "D103",   # 公開関数の docstring 必須ルールを無効化
+    "D104",   # パッケージの docstring 必須ルールを無効化
+    "FBT001", # Boolean 型の位置引数使用ルールを無効化
+    "FBT002", # Boolean 型のデフォルト引数使用ルールを無効化
+    "FBT003", # 関数呼び出し時の Boolean リテラル引数ルールを無効化
+    "COM812",  # フォーマッターとの競合を避けるため、末尾カンマルールを無効化
+    "ISC001",  # フォーマッターとの競合を避けるため、文字列連結ルールを無効化
+]
+
+[lint.per-file-ignores]
+"tests/**/*" = [
+    "S101",    # assertの許可
+    "INP001",  # testsフォルダ内の__init__.py不要
+    "PLR2004", # テスト内のマジックナンバー許可
+]
+
+[format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
+docstring-code-format = true

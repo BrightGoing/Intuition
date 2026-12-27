@@ -1,5 +1,5 @@
 import json
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 import pytest
 from rich.console import Console
@@ -7,6 +7,9 @@ from rich.console import Console
 from intuition.cli.cli import PROJECT_ROOT
 from intuition.cli.commands.setup import setup
 from intuition.cli.utils.file_management import create_files_from_dict
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 @pytest.fixture
@@ -26,7 +29,7 @@ def workspace(tmp_path: Path) -> Path:
     return tmp_path
 
 
-def test_setup(workspace: Path):
+def test_setup(workspace: Path) -> None:
     space = workspace / "space"
 
     # ファイルを正しく作れているのかのテスト

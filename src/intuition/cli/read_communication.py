@@ -1,6 +1,7 @@
-from pathlib import Path
+from typing import TYPE_CHECKING
 
-import rich
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 def read_communication(path: Path) -> None: ...
