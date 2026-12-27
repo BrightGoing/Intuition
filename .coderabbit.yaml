@@ -1,10 +1,11 @@
 # yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
 language: "ja-JP"
+inheritance: false
 
 tone_instructions: "丁寧語で、指摘は根拠→影響→代替案の順に簡潔に。推測は推測と明記してください。"
 
 reviews:
-  profile: "chill"
+  profile: "assertive"
 
   high_level_summary: true
 
@@ -19,14 +20,27 @@ reviews:
 
   path_instructions:
     - path: "src/intuition/**/*.py"
-      instructions: ""
+      instructions: |
+        - Ruff の check / format を CI で実行しています。機械的な lint や整形の重複指摘は避けつつ、正確性・安全性・信頼性に関わる問題は指摘してください。
+        - Python 3.14+ の型ヒント（`X | None`、組み込みコレクション `list[str]` など）と `pathlib.Path` の一貫した使用を重視してください。
+        - Rust（PyO3 / maturin）側との境界における型変換・例外処理の整合性、およびエッジケースや潜在的なバグの検出に集中してください。
+        - CLI（Typer / Rich）のエラーハンドリングやユーザー体験の改善点があれば提案してください。
+
+    - path: "tests/**/*.py"
+      instructions: |
+        - pytest を使用しています。`assert` とテストケースを明確にする値は通常のテスト記述として扱い、定数化や独自 assertion helper への置き換えを求めないでください。
+        - 境界値、不正なパス、例外処理、テストが実際に対象の挙動を検証しているかを中心にレビューしてください。
+
     - path: "rust/**/*.rs"
-      instructions: ""
-    
+      instructions: |
+        - ユーザー入力に起因する panic / unwrap / expect、エラーの握りつぶし、境界値の処理を確認してください。
+        - PyO3 境界の型変換と Python 例外への変換、所有権・ライフタイムの安全性を確認してください。
+        - proc-macro では span、衛生性、コンパイルエラーの位置と説明を確認してください。
+
     - path: "**/*"
       instructions: |
-        "変数名,関数名,クラス名,コメント,README内の英単語にスペルミスがないか確認し、誤りがあれば指摘してください。
-        このとき、プロジェクト固有のスペルはスペルミスと判断しないでください。"
+        - 変数名、関数名、クラス名、コメント、README 内の英単語にスペルミスがないか確認してください。
+        - プロジェクト固有の用語や識別子は、スペルミスと判断しないでください。
 
   auto_review:
     enabled: true
