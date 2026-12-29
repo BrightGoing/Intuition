@@ -1,0 +1,13 @@
+name: Set up sccache
+description: Install sccache and enable GitHub Actions caching for Rust builds
+runs:
+  using: composite
+  steps:
+    - name: Install sccache
+      uses: mozilla-actions/sccache-action@v0.0.11
+      with:
+        version: "v0.16.0"
+
+    - name: Enable GitHub Actions cache backend
+      shell: bash
+      run: echo "SCCACHE_GHA_ENABLED=true" >> "$GITHUB_ENV"
