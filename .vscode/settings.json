@@ -16,9 +16,11 @@
     ".itex"
   ],
   // --- Rust (rust-analyzer) ---
+  "rust-analyzer.checkOnSave": false,
   "rust-analyzer.check.command": "check",
   "rust-analyzer.procMacro.enable": true,
   "rust-analyzer.workspace.symbol.search.scope": "workspace",
+  "rust-analyzer.check.workspace": false,
   // --- エディタ共通・保存＆フォーマット ---
   "editor.formatOnSave": true,
   "files.autoSave": "afterDelay",
