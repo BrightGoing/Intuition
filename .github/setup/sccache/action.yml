@@ -10,4 +10,9 @@ runs:
 
     - name: Enable GitHub Actions cache backend
       shell: bash
-      run: echo "SCCACHE_GHA_ENABLED=true" >> "$GITHUB_ENV"
+      run: |
+        if [[ "${ACT:-}" == "true" ]]; then
+          echo "Running under act; using sccache without the GitHub Actions cache backend"
+        else
+          echo "SCCACHE_GHA_ENABLED=true" >> "$GITHUB_ENV"
+        fi

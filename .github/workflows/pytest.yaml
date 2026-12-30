@@ -1,0 +1,71 @@
+name: Pytest
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+
+      - name: "Set up Python"
+        uses: actions/setup-python@v7
+        with:
+          python-version-file: ".python-version"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.0
+        with:
+          enable-cache: true
+
+      - name: Install Rust linkers
+        shell: bash
+        run: |
+          if [[ "$(id -u)" -eq 0 ]]; then
+            apt-get update
+            apt-get install --yes clang mold
+          else
+            sudo apt-get update
+            sudo apt-get install --yes clang mold
+          fi
+          clang --version
+          mold --version
+
+      - name: Set up sccache
+        uses: ./.github/setup/sccache
+
+      - name: Configure sccache for Rust
+        shell: bash
+        run: |
+          if [[ -z "${SCCACHE_PATH:-}" || ! -x "$SCCACHE_PATH" ]]; then
+            echo "sccache was not installed or SCCACHE_PATH is unavailable" >&2
+            exit 1
+          fi
+          echo "RUSTC_WRAPPER=$SCCACHE_PATH" >> "$GITHUB_ENV"
+          "$SCCACHE_PATH" --version
+
+      - name: Install the project
+        run: uv sync --locked --all-extras --dev
+
+      - name: Run tests
+        run: uv run --locked pytest -v
+
+      - name: Show sccache statistics
+        if: always()
+        run: |
+          if [[ -x "${SCCACHE_PATH:-}" ]]; then
+            "$SCCACHE_PATH" --show-stats
+          else
+            echo "sccache is unavailable; skipping statistics"
+          fi
