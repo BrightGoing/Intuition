@@ -1,0 +1,5 @@
+--pull=false
+--reuse
+-P ubuntu-latest=catthehacker/ubuntu:act-latest
+--bind
+--action-offline-mode
